@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Big Data Shapes Consumer Behaviour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7FB;--surface:#FFFFFF;--ink:#0E1530;--mute:#58627E;--line:#DDE1EC;--accent:#4338CA;--accent-ink:#FFFFFF;--hi:#F5A524;--soft:#E9E8FB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--surface:#141B33;--ink:#EEF0F8;--mute:#9AA3BF;--line:#263050;--accent:#8B84FF;--accent-ink:#0B1020;--soft:#1C2347;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1020;--surface:#141B33;--ink:#EEF0F8;--mute:#9AA3BF;--line:#263050;--accent:#8B84FF;--accent-ink:#0B1020;--soft:#1C2347;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,6.4vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;max-width:18ch}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font:800 1.05rem "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+section{padding:clamp(64px,10vw,120px) 0}
+.lead{font-size:1.2rem;color:var(--mute);max-width:56ch}
+.sec-head{display:grid;gap:16px;margin-bottom:48px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,72px);align-items:center;padding-top:clamp(48px,8vw,96px)}
+.hero .lead{margin:22px 0 30px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 24px 60px -30px rgba(14,21,48,.35)}
+.demo h3{margin-bottom:4px}
+.demo .sub{color:var(--mute);font-size:.92rem;margin-bottom:18px}
+.items{display:grid;gap:8px;margin-bottom:20px}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.item[aria-pressed="true"]{background:var(--soft);border-color:var(--accent)}
+.item span:last-child{font-weight:600;color:var(--accent)}
+.gauge{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+.read{display:flex;justify-content:space-between;margin:10px 0 6px;font-weight:600}
+.verdict{color:var(--mute);font-size:.95rem;min-height:3em}
+.fine{font-size:.8rem;color:var(--mute);margin-top:10px}
+.question{font:700 clamp(1.4rem,3vw,2.1rem)/1.2 "Bricolage Grotesque",sans-serif;border-left:6px solid var(--hi);padding-left:20px;max-width:26ch;margin-top:36px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.three div{border-top:3px solid var(--accent);padding-top:14px}
+.three p{color:var(--mute);margin-top:6px}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:40px;counter-reset:s}
+.flow div{background:var(--accent);color:var(--accent-ink);padding:16px 18px;font:700 1rem "Bricolage Grotesque",sans-serif;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);text-align:center}
+.flow div:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+ul.clean{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:3px;background:var(--hi)}
+
+.case{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,56px);padding:36px 0;border-top:1px solid var(--line)}
+.case .meta{font:700 1.1rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.case .meta small{display:block;font:400 .9rem "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
+.case h3{font-size:1.6rem;margin-bottom:12px}
+.case p{color:var(--mute);max-width:62ch}
+.case .take{color:var(--ink);font-weight:600;margin-top:14px}
+.bar{display:grid;grid-template-columns:84px 1fr 56px;align-items:center;gap:14px;margin:16px 0 4px;max-width:520px;font-weight:600}
+.bar .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--accent)}
+.bar .t i.am{background:var(--hi)}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ph{border:2px dashed var(--line);border-radius:16px;min-height:200px;padding:20px;display:grid;place-items:center;text-align:center;color:var(--mute);background:var(--surface)}
+.insight{margin-top:28px;font:700 1.35rem/1.3 "Bricolage Grotesque",sans-serif;max-width:34ch}
+
+.crow{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);padding:36px 0;border-top:1px solid var(--line);align-items:start}
+.crow h3{margin-bottom:8px}
+.crow p{color:var(--mute);font-size:.98rem;margin-bottom:8px}
+.crow .src{font-size:.82rem;margin-top:12px}
+.ch{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 54px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.row b{text-align:right;font-family:"Bricolage Grotesque",sans-serif}
+.trk{position:relative;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;background:var(--accent)}
+.trk i.am{background:var(--hi)}
+.sub2{font-weight:600;margin:16px 0 2px}
+.axis{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}
+@media (max-width:860px){.crow{grid-template-columns:1fr}}
+
+.src a,footer a{color:var(--accent);text-underline-offset:3px}
+.case .src{font-size:.85rem;margin-top:12px}
+footer ol{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px;color:var(--mute);font-size:.92rem;max-width:90ch}
+
+.eth{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
+.eth div{border-left:3px solid var(--hi);padding-left:16px}
+.eth p{color:var(--mute);margin-top:4px;font-size:.98rem}
+.plus{background:var(--soft);border-radius:22px;padding:clamp(24px,4vw,40px);margin-bottom:56px}
+
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.rec:nth-child(2),.rec:nth-child(3){background:var(--soft);border-color:transparent}
+footer{border-top:1px solid var(--line);padding:56px 0 72px}
+footer p{color:var(--mute);font-size:.92rem;max-width:80ch}
+
+@media (max-width:860px){
+ .hero,.two,.recs,.three,.eth,.ph-grid{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}.flow div,.flow div:first-child{clip-path:none;text-align:left}
+ .case{grid-template-columns:1fr;gap:10px}
+ nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gauge i,.item{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">Big Data &amp; Behaviour</a>
+  <nav aria-label="Sections"><a href="#intro">Intro</a><a href="#data">How it works</a><a href="#cases">Case studies</a><a href="#findings">Findings</a><a href="#ethics">Ethics</a><a href="#recs">Recommendations</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>How big data shapes what we buy</h1>
+    <p class="lead">Online shops don’t only predict consumer behaviour. They steer it by using multiple methods influenced by prediction, persuasion, and ethics.</p>
+    <a class="btn" href="#cases">Read the case studies</a><a class="btn ghost" href="#ethics">Jump to ethics</a>
+  </div>
+  <div class="demo" aria-labelledby="dh">
+    <h3 id="dh">Try it: what does a basket reveal?</h3>
+    <p class="sub">Tap items to add them to a shopper’s cart.</p>
+    <div class="items" id="items">
+      <button class="item" aria-pressed="false" data-w="25"><span>Fragrance free lotion</span><span>+25</span></button>
+      <button class="item" aria-pressed="false" data-w="20"><span>Bag of cotton balls</span><span>+20</span></button>
+      <button class="item" aria-pressed="false" data-w="30"><span>Diapers</span><span>+30</span></button>
+      <button class="item" aria-pressed="false" data-w="10"><span>Fragrance free soap</span><span>+10</span></button>
+      <button class="item" aria-pressed="false" data-w="0"><span>Batteries</span><span>+0</span></button>
+    </div>
+    <div class="gauge" aria-hidden="true"><i id="g"></i></div>
+    <div class="read"><span>This line shows the model's confidence on how much is the user expecting a baby</span><span id="pct">0%</span></div>
+    <p class="verdict" id="v" aria-live="polite">No signal yet.</p>
+  </div>
+</div>
+
+<section id="intro"><div class="wrap">
+  <div class="sec-head"><h2>Introduction and objective</h2>
+  <p class="lead">We are going to analyse how big data shapes consumer decisions.</p></div>
+  <div class="three">
+    <div><h3>Volume</h3><p>Every click, search, and purchase is recorded.</p></div>
+    <div><h3>Velocity</h3><p>Every click is saved and affects the algorithm simultaneously</p></div>
+    <div><h3>Variety</h3><p>Every product the consumer sees is varied but still under all 3 conditions</p></div>
+  </div>
+  <p class="question">Does big data only predict our choices, or does it shape them?</p>
+</div></section>
+
+<section id="data" style="background:var(--surface)"><div class="wrap">
+  <div class="sec-head"><h2>How behavioural data is collected and used</h2></div>
+  <div class="flow" aria-label="Data pipeline"><div>Collect</div><div>Profile</div><div>Predict</div><div>Personalise</div><div>Measure</div></div>
+  <div class="two">
+    <div><h3>Sources</h3><ul class="clean"><li>Browsing history and searches</li><li>Purchase records and loyalty cards</li><li>Location and app usage</li><li>Social media activity</li></ul></div>
+    <div><h3>Techniques</h3><ul class="clean"><li>Recommendation algorithms</li><li>Predictive analytics</li><li>A/B testing</li><li>Personalised pricing and ads</li></ul></div>
+  </div>
+  <div class="two" style="margin-top:56px">
+    <div><h3>Methodology</h3><ul class="clean"><li>Case study review: Target, Amazon, Netflix, Facebook</li><li>Analysis of published industry and survey data (McKinsey, Pew Research Center)</li><li>Metrics: revenue lift, public concern, understanding, and control</li></ul></div>
+    <div><h3>Limitations</h3><ul class="clean"><li>Public data is anonymised</li><li>Correlation is not causation</li></ul></div>
+  </div>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <div class="sec-head"><h2>Three case studies</h2><p class="lead">From inferring private life events to shaping emotions at scale.</p></div>
+
+  <article class="case"><div class="meta">Target<small>2012 · New York Times</small></div><div>
+    <h3>Predictive profiling</h3>
+    <p>Target analysed purchase patterns to estimate which shoppers were likely pregnant, From deducing private life events to shaping emotions at scale..</p>
+    <p class="take">Prediction can cross the line into intrusion.</p><p class="src">Source: <a href="https://www.nytimes.com/2012/02/19/magazine/shopping-habits.html" target="_blank" rel="noopener noreferrer">Duhigg (2012), How Companies Learn Your Secrets, New York Times Magazine</a></p></div></article>
+
+  <article class="case"><div class="meta">Amazon and Netflix<small>McKinsey 2013 · Netflix 2015</small></div><div>
+    <h3>Recommendations drive choices</h3>
+    <div class="bar"><span>Amazon</span><div class="t"><i style="width:35%"></i></div><span>~35%</span></div>
+    <p>35 % of Amazon purchases came from recommendations</p>
+    <div class="bar"><span>Netflix</span><div class="t"><i class="am" style="width:80%"></i></div><span>~80%</span></div>
+    <p>80% of hours streamed are influenced by Netflix’s recommender system, according to Netflix’s own researchers.</p>
+    <p class="take">Convenience on one side, less discovery and autonomy on the other.</p><p class="src">Sources: <a href="https://www.mckinsey.com/industries/retail/our-insights/how-retailers-can-keep-up-with-consumers" target="_blank" rel="noopener noreferrer">McKinsey (2013)</a>; <a href="https://doi.org/10.1145/2843948" target="_blank" rel="noopener noreferrer">Gomez-Uribe &amp; Hunt (2015), ACM TMIS</a></p></div></article>
+
+  <article class="case"><div class="meta">Facebook<small>2014 · PNAS</small></div><div>
+    <h3>Emotional contagion experiment</h3>
+    <p>The news feeds of about 689,000 users were altered without explicit consent. Users shown less positive content went on to post less positive content themselves.</p>
+    <p class="take">Platforms can influence emotions at scale, which raised serious questions about consent and research ethics.</p><p class="src">Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4066473" target="_blank" rel="noopener noreferrer">Kramer, Guillory &amp; Hancock (2014), PNAS (open access)</a></p></div></article>
+</div></section>
+
+<section id="findings" style="background:var(--surface)"><div class="wrap">
+  <div class="sec-head"><h2>Data analysis findings</h2><p class="lead">Let's dive intor three charts built from published research: what companies gain, how the public feels, and where consent breaks down.</p></div>
+  <article class="crow">
+    <div class="ch" role="img" aria-label="Personalisation typically lifts revenue 10 to 15 percent, within a company range of 5 to 25 percent. Leaders earn 140 against 100 for average players.">
+      <p class="sub2" style="margin-top:0">Revenue lift from personalisation</p>
+      <div class="row"><span>Range across companies</span><div class="trk"><i style="left:20%;width:80%"></i></div><b>5–25%</b></div>
+      <div class="row"><span>Most common lift</span><div class="trk"><i class="am" style="left:40%;width:20%"></i></div><b>10–15%</b></div>
+      <div class="row"><span></span><div class="axis"><span>0%</span><span>25%</span></div><b></b></div>
+      <p class="sub2">Revenue earned from personalisation</p>
+      <div class="row"><span>Average players</span><div class="trk"><i style="left:0;width:71.4%"></i></div><b>100</b></div>
+      <div class="row"><span>Leaders</span><div class="trk"><i class="am" style="left:0;width:100%"></i></div><b>140</b></div>
+    </div>
+    <div><h3>1. Personalisation pays</h3>
+      <p>Using behavioural data to change offers most often lifts revenue by 10–15%, and companies that excel at it earn 40% more revenue</p>
+      <p class="src">Source: <a href="https://www.mckinsey.com/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" target="_blank" rel="noopener noreferrer">McKinsey, Next in Personalization 2021</a>. The 100 vs. 140 index is derived from “40% more”.</p></div>
+  </article>
+
+  <article class="crow">
+    <div class="ch" role="img" aria-label="Concern about company data use rose from 79 to 81 percent between 2019 and 2023. Americans who understand little about it rose from 59 to 67 percent.">
+      <p class="sub2" style="margin-top:0">Concerned about how companies use their data</p>
+      <div class="row"><span>2019</span><div class="trk"><i style="left:0;width:79%"></i></div><b>79%</b></div>
+      <div class="row"><span>2023</span><div class="trk"><i class="am" style="left:0;width:81%"></i></div><b>81%</b></div>
+      <p class="sub2">Understand little or nothing about what companies do with it</p>
+      <div class="row"><span>2019</span><div class="trk"><i style="left:0;width:59%"></i></div><b>59%</b></div>
+      <div class="row"><span>2023</span><div class="trk"><i class="am" style="left:0;width:67%"></i></div><b>67%</b></div>
+    </div>
+    <div><h3>2. Concern up, understanding down</h3>
+      <p>People's concern stayed very high while the share of US adults who say they understand little or nothing about company data use grew from 59% to 67%.</p>
+      <p class="src">Source: <a href="https://www.pewresearch.org/internet/2019/11/15/americans-concerned-feel-lack-of-control-over-personal-data-collected-by-both-companies-and-the-government/" target="_blank" rel="noopener noreferrer">Pew Research Center,  2019</a> and <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" target="_blank" rel="noopener noreferrer">2023 surveys of US adults. </a></p></div>
+  </article>
+
+  <article class="crow">
+    <div class="ch" role="img" aria-label="81 percent say they have little or no control, 81 percent say risks outweigh benefits, 69 percent see privacy policies as something to get past, and 28 percent say they benefit personally.">
+      <p class="sub2" style="margin-top:0">Share of US adults who say…</p>
+      <div class="row"><span>They have little or no control over data companies collect</span><div class="trk"><i style="left:0;width:81%"></i></div><b>81%</b></div>
+      <div class="row"><span>Risks of company data collection outweigh benefits</span><div class="trk"><i style="left:0;width:81%"></i></div><b>81%</b></div>
+      <div class="row"><span>Privacy policies are just something to get past</span><div class="trk"><i style="left:0;width:69%"></i></div><b>69%</b></div>
+      <div class="row"><span>They personally benefit from the data collected</span><div class="trk"><i class="am" style="left:0;width:28%"></i></div><b>28 %</b></div>
+    </div>
+    <div><h3>3. The consent gap</h3>
+      <p>Most people feel they cannot control their data, think the risks outweigh the benefits, and treat privacy policies as a hurdle. Only about three in ten say they benefit personally.</p>
+      <p class="src">Source: <a href="https://www.pewresearch.org/internet/2019/11/15/americans-concerned-feel-lack-of-control-over-personal-data-collected-by-both-companies-and-the-government/" target="_blank" rel="noopener noreferrer"> Pew Research Center 2019</a> and <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" target="_blank" rel="noopener noreferrer"> Pew Research Center, 2023</a>. Years differ by question.</p></div>
+  </article>
+  <p class="insight">Companies gain from predicting behaviour, while the public understands less and controls little</p>
+</div></section>
+
+<section id="ethics"><div class="wrap">
+  <div class="plus"><h3>The upside</h3>
+    <ul class="clean"><li>Personalisation saves time and improves relevance, with easier access to niche products</li><li>Businesses cut waste, improve supply chains, and detect fraud faster.</li></ul></div>
+  <div class="sec-head"><h2>Ethical implications</h2></div>
+  <div class="eth">
+    <div><h3>Privacy</h3><p>Sensitive data is collected without meaningful consent</p></div>
+    <div><h3>Manipulation</h3><p>Nudging, dark patterns, and exploiting psychological biases</p></div>
+    <div><h3>Autonomy</h3><p>Are the choices still genuinely ours?</p></div>
+    <div><h3>Bias</h3><p>Profiling can discriminate and price customers unequally</p></div>
+    <div><h3>Transparency</h3><p>Users do not know how decisions about them are made</p></div>
+    <div><h3>Accountability</h3><p>Who's to blame when an algorithm causes harm?</p></div>
+  </div>
+</div></section>
+
+<section id="recs" style="background:var(--surface)"><div class="wrap">
+  <div class="sec-head"><h2>Recommendations</h2></div>
+  <div class="recs">
+    <div class="rec"><h3>Companies</h3><ul class="clean"><li>Prrivacy by design and data minimisation</li><li>Clear opt-in consent and “why am I seeing this?” explanations</li></ul></div>
+    <div class="rec"><h3>Regulators</h3><ul class="clean"><li>enforce and strengthen laws such as <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GDPR</a></li><li>Require algorithmic audits</li></ul></div>
+    <div class="rec"><h3>Users</h3><ul class="clean"><li>Build  digital literacy</li><li>Use privacy settings controls</li></ul></div>
+    <div class="rec"><h3>Developers and researchers </h3><ul class="clean"><li>Build ethical review into every data project</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2 style="max-width:24ch;margin-bottom:20px">Who should control the data that predicts our choices?</h2>
+  <p class="lead" style="margin-bottom:28px">Big data does not only predict consumer behaviour; it increasingly shapes it. The goal is to keep the benefits while protecting privacy, autonomy, and fairness.</p>
+  <p><b>References</b></p>
+  <ol>
+    <li>Duhigg, C. <a href="https://www.nytimes.com/2012/02/19/magazine/shopping-habits.html" target="_blank" rel="noopener noreferrer">How Companies Learn Your Secrets</a>. New York Times Magazine.</li>
+    <li>MacKenzie, Meyer &amp; Noble (2013). <a href="https://www.mckinsey.com/industries/retail/our-insights/how-retailers-can-keep-up-with-consumers" target="_blank" rel="noopener noreferrer">How retailers can keep up with consumers</a>. McKinsey.</li>
+    <li>Gomez-Uribe &amp; Hunt. <a href="https://doi.org/10.1145/2843948" target="_blank" rel="noopener noreferrer">The Netflix Recommender System: Algorithms, Business Value, and Innovation</a>. ACM TMIS.</li>
+    <li>Kramer, Guillory &amp; Hancock. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4066473" target="_blank" rel="noopener noreferrer">Experimental evidence of massive-scale emotional contagion through social networks</a>. PNAS.</li>
+    <li>McKinsey (2021). <a href="https://www.mckinsey.com/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying" target="_blank" rel="noopener noreferrer">The value of getting personalization right, or wrong, is multiplying</a>.</li>
+    <li>Pew Research Center . <a href="https://www.pewresearch.org/internet/2019/11/15/americans-concerned-feel-lack-of-control-over-personal-data-collected-by-both-companies-and-the-government/" target="_blank" rel="noopener noreferrer">Americans concerned, feel lack of control over personal data</a>.</li>
+    <li>Pew Research Center . <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" target="_blank" rel="noopener noreferrer">How Americans view data privacy</a>.</li>
+    <li>European Union (2016). <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener noreferrer">General Data Protection Regulation, Regulation (EU) 2016/679</a>.</li>
+  </ol>
+</div></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.item'),g=document.getElementById('g'),p=document.getElementById('pct'),v=document.getElementById('v');
+  function upd(){
+    var s=0;btns.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')s+=+b.dataset.w});
+    s=Math.min(s,95);g.style.width=s+'%';p.textContent=s+'%';
+    v.textContent=s===0?'No signal yet.':s<35?'Weak signal. Nothing happens yet.':s<65?'Growing signal. The shopper is being profiled.':'Strong signal. Baby-product coupons would now be triggered, before the shopper tells anyone.';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()})});
+})();
+</script>
+</body>
+</html>
